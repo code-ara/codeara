@@ -260,7 +260,7 @@
   }
 
   function schedule() {
-    if (!inWindow() || wasSeen() || document.querySelector('.pu-bar')) return;
+    if (!inWindow() || wasSeen()) return;
     var notice = document.getElementById('ca-notice');
     if (notice) {
       var mo = new MutationObserver(function () {

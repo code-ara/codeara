@@ -66,7 +66,7 @@ module.exports = async function handler(req, res) {
       });
       return res.status(200).json({ ok: true });
     } catch (error) {
-      return res.status(400).json({ error: "could not unblock", detail: error.message });
+      return res.status(400).json({ error: error.message });
     }
   }
 

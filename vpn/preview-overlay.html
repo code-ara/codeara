@@ -154,45 +154,65 @@ const IDEAS = [
  {n:18,title:"تغییر تم (اختیاری)",desc:"اختیاری است. تمرکز روی چیدمان می‌ماند. Dark/Light toggle.",html:`<div style="display:flex;gap:8px;align-items:center"><button class="toggle on">🌙 تیره</button><button class="toggle">☀️ روشن</button></div>`},
 ];
 
-const panelsEl = document.getElementById('panels');
-IDEAS.forEach(idea=>{
-  const div = document.createElement('div');
-  div.className = 'panel';
-  div.id = 'panel'+idea.n;
-  div.innerHTML = `<div class="panel-head"><h2>ایده ${idea.n} — ${idea.title}</h2><p class="desc">${idea.desc}</p></div>${idea.html}`;
+const $=(s)=>document.querySelector(s);
+const panelsEl=$("#panels");
+IDEAS.forEach((idea)=>{
+  const div=document.createElement("div");
+  div.className="panel";
+  div.dataset.idea=idea.n;
+  div.innerHTML=`<div class="panel-head"><span class="tag">Idea ${idea.n}</span><h2>${idea.title}</h2><p class="desc">${idea.desc}</p></div>${idea.html}`;
   panelsEl.appendChild(div);
 });
 
-let current = 1;
-function show(n){
-  current = n;
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('panel'+n).classList.add('active');
-  document.querySelectorAll('.om-btn').forEach(b=>b.classList.toggle('on', Number(b.dataset.n)===n));
-  document.getElementById('omTitle').textContent = `ایده ${n} از 18`;
-  if(n===1) document.getElementById('hero1').innerHTML = `<div class="hero"><h2>بهترین انتخاب الان: Demo Frankfurt</h2><div class="reason">امتیاز 880 · تأخیر 142ms · VLESS · DE. این گزینه بالاترین امتیاز را بین فیلترهای فعلی دارد.</div><div class="row"><span class="badge b-stable">stable</span><span class="lat good">142ms</span><span class="nm">de.example.org:443</span><span class="grow"></span></div><div class="meta"><span>منبع: @demo</span><span>تست: ۱ ساعت پیش (ابری)</span></div><div class="actions"><button class="btn pri">کپی بهترین</button><button class="btn">کپی همهٔ فیلترشده</button></div></div>`;
-  if(n===2){const tabs=[["healthy","سالم"],["all","همه"],["stable","پایدار"],["unstable","ناپایدار"],["dead","مرده"],["untested","تست‌نشده"]];const counts={"healthy":2,"all":2,"stable":1,"unstable":1,"dead":0,"untested":0};document.getElementById('statusChips2').innerHTML=tabs.map(([v,l])=>`<button class="chip ${v==="healthy"?"on":""}">${l} <span class="count">${counts[v]}</span></button>`).join('');}
-  if(n===3){const t=document.getElementById('advToggle3');if(t)t.onclick=()=>{document.getElementById('advDrawer3').classList.toggle('open');t.classList.toggle('on');};}
-  if(n===14){const b=document.getElementById('bestForMe');if(b)b.onclick=()=>{alert('بهترین کانفیگ کپی شد ✓');};}
-  if(n===15){const s=document.getElementById('showUndo');const u=document.getElementById('undoToast');if(s&&u){s.onclick=()=>{u.classList.add('show');clearTimeout(window._ut);window._ut=setTimeout(()=>u.classList.remove('show'),5000);};u.querySelector('button').onclick=()=>{u.classList.remove('show');};}}
-}
+// hero render
+(function(){
+  const ALL=[{hash:"d1",name:"Demo Frankfurt",host:"de.example.org",port:443,protocol:"vless",status:"stable",latencyMs:142,score:880,history:"11111",country:"DE",sourceChannel:"@demo"},{hash:"d2",name:"Demo Amsterdam",host:"nl.example.org",port:443,protocol:"trojan",status:"unstable",latencyMs:210,score:610,history:"1011",country:"NL",sourceChannel:"@demo"}];
+  const latClass=(ms)=>ms==null?"none":ms<600?"good":ms<1500?"mid":"bad";
+  const best=ALL.slice().sort((a,b)=>b.score-a.score)[0];
+  $("#hero1").innerHTML=`<div class="hero"><h2>بهترین انتخاب الان: ${best.name}</h2><div class="reason">امتیاز ${best.score} · تأخیر ${best.latencyMs}ms · ${best.protocol.toUpperCase()} · ${best.country}. این گزینه بالاترین امتیاز را بین فیلترهای فعلی دارد.</div><div class="row"><span class="badge b-${best.status}">${best.status}</span><span class="lat ${latClass(best.latencyMs)}">${best.latencyMs}ms</span><span class="nm">${best.host}:${best.port}</span><span class="grow"></span></div><div class="meta"><span>منبع: @demo</span><span>تست: ۱ ساعت پیش (ابری)</span></div><div class="actions"><button class="btn pri">کپی بهترین</button><button class="btn">کپی همهٔ فیلترشده</button></div></div>`;
+})();
 
-const btnsEl = document.getElementById('omButtons');
-for(let i=1;i<=18;i++){
-  const b=document.createElement('button');
-  b.className='om-btn';
-  b.dataset.n=i;
-  b.textContent=i;
-  b.onclick=()=>show(i);
-  btnsEl.appendChild(b);
-}
-document.getElementById('omPrev').onclick=()=>show(current>1?current-1:18);
-document.getElementById('omNext').onclick=()=>show(current<18?current+1:1);
-document.addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight')show(current<18?current+1:1);
-  if(e.key==='ArrowLeft')show(current>1?current-1:18);
+// chips
+(function(){
+  const tabs=[["healthy","سالم"],["all","همه"],["stable","پایدار"],["unstable","ناپایدار"],["dead","مرده"],["untested","تست‌نشده"]];
+  const counts={"healthy":2,"all":2,"stable":1,"unstable":1,"dead":0,"untested":0};
+  $("#statusChips2").innerHTML=tabs.map(([v,l])=>`<button class="chip ${v==="healthy"?"on":""}">${l} <span class="count">${counts[v]}</span></button>`).join("");
+})();
+
+// toggle
+$("#advToggle3").onclick=()=>{$("#advDrawer3").classList.toggle("open");$("#advToggle3").classList.toggle("on");};
+
+// undo
+$("#showUndo").onclick=()=>{const t=$("#undoToast");t.classList.add("show");clearTimeout(window._ut);window._ut=setTimeout(()=>t.classList.remove("show"),5000);};
+$("#undoToast").querySelector("button").onclick=()=>{$("#undoToast").classList.remove("show");};
+
+// best
+$("#bestForMe").onclick=()=>{alert("بهترین کانفیگ کپی شد ✓");};
+
+// overlay navigation
+const omButtons=$("#omButtons");
+IDEAS.forEach((idea)=>{
+  const b=document.createElement("button");
+  b.className="om-btn";
+  b.textContent=idea.n;
+  b.title=idea.title;
+  b.onclick=()=>showIdea(idea.n);
+  omButtons.appendChild(b);
 });
-show(1);
+function showIdea(n){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", Number(p.dataset.idea)===n));
+  document.querySelectorAll(".om-btn").forEach((b,i)=>b.classList.toggle("on", i+1===n));
+  $("#omTitle").textContent=`ایده ${n} از 18`;
+  const idea=IDEAS[n-1];
+  document.title=`Idea ${n} — ${idea.title} | UX Preview`;
+  history.replaceState(null,"",`#idea${n}`);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("#omPrev").onclick=()=>{const cur=currentIdea(); showIdea(cur>1?cur-1:18);};
+$("#omNext").onclick=()=>{const cur=currentIdea(); showIdea(cur<18?cur+1:1);};
+function currentIdea(){const a=document.querySelector(".panel.active");return a?Number(a.dataset.idea):1;}
+const init=Number((location.hash.match(/idea(\d+)/)||[])[1])||1;
+showIdea(Math.min(18,Math.max(1,init)));
 </script>
 </body>
 </html>

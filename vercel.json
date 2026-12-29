@@ -1,1 +1,170 @@
-{"redirects":[{"source":"/vpn","destination":"/vpn/","permanent":true},{"source":"/vpn2","destination":"/vpn2/","permanent":true},{"source":"/themes/:slug/","destination":"/work/websites/wordpress/themes/:slug/","permanent":true},{"source":"/themes/:slug/:path(.*)","destination":"/work/websites/wordpress/themes/:slug/:path","permanent":true}],"rewrites":[{"source":"/vpn","destination":"https://c4vpn-mostafas-projects-e0babb50.vercel.app/"},{"source":"/vpn/","destination":"https://c4vpn-mostafas-projects-e0babb50.vercel.app/"},{"source":"/vpn/:path*","destination":"https://c4vpn-mostafas-projects-e0babb50.vercel.app/:path*"},{"source":"/vpn2","destination":"https://c4vpn-mostafas-projects-e0babb50.vercel.app/"},{"source":"/vpn2/","destination":"https://c4vpn-mostafas-projects-e0babb50.vercel.app/"},{"source":"/vpn2/:path*","destination":"https://c4vpn-mostafas-projects-e0babb50.vercel.app/:path*"},{"source":"/","destination":"/Main.dc.html"},{"source":"/lab","destination":"/Circuit.dc.html"},{"source":"/about","destination":"/about/index.html"},{"source":"/about/","destination":"/about/index.html"},{"source":"/contact","destination":"/contact/index.html"},{"source":"/contact/","destination":"/contact/index.html"},{"source":"/work","destination":"/work/index.html"},{"source":"/work/","destination":"/work/index.html"},{"source":"/work/websites","destination":"/work/websites/index.html"},{"source":"/work/websites/","destination":"/work/websites/index.html"},{"source":"/work/websites/wordpress","destination":"/work/websites/wordpress/index.html"},{"source":"/work/websites/wordpress/","destination":"/work/websites/wordpress/index.html"},{"source":"/work/websites/wordpress/themes","destination":"/work/websites/wordpress/themes/index.html"},{"source":"/work/websites/wordpress/themes/","destination":"/work/websites/wordpress/themes/index.html"},{"source":"/work/websites/wordpress/themes/:slug/","destination":"/api/themes?p=:slug"},{"source":"/work/websites/wordpress/themes/:slug/:path(.*)","destination":"/api/themes?p=:slug/:path"},{"source":"/work/websites/wordpress/portfolio","destination":"/work/websites/wordpress/portfolio/index.html"},{"source":"/work/websites/wordpress/portfolio/","destination":"/work/websites/wordpress/portfolio/index.html"},{"source":"/work/websites/wordpress/percentage","destination":"/work/websites/wordpress/percentage/index.html"},{"source":"/work/websites/wordpress/percentage/","destination":"/work/websites/wordpress/percentage/index.html"},{"source":"/work/websites/wordpress/percentage/commissions","destination":"/work/websites/wordpress/percentage/commissions/index.html"},{"source":"/work/websites/wordpress/percentage/commissions/","destination":"/work/websites/wordpress/percentage/commissions/index.html"},{"source":"/work/websites/wordpress/preview","destination":"/work/websites/wordpress/preview/index.html"},{"source":"/work/websites/wordpress/preview/","destination":"/work/websites/wordpress/preview/index.html"},{"source":"/work/websites/wordpress/preview/percentage","destination":"/work/websites/wordpress/preview/percentage/index.html"},{"source":"/work/websites/wordpress/preview/percentage/","destination":"/work/websites/wordpress/preview/percentage/index.html"},{"source":"/work/websites/wordpress/plans-changes","destination":"/work/websites/wordpress/plans-changes/index.html"},{"source":"/work/websites/wordpress/plans-changes/","destination":"/work/websites/wordpress/plans-changes/index.html"},{"source":"/themes/:slug/","destination":"/api/themes?p=:slug"},{"source":"/themes/:slug/:path(.*)","destination":"/api/themes?p=:slug/:path"}]}
+{
+  "redirects": [
+    {
+      "source": "/vpn",
+      "destination": "/vpn/",
+      "permanent": true
+    },
+    {
+      "source": "/vpn2",
+      "destination": "/vpn2/",
+      "permanent": true
+    },
+    {
+      "source": "/themes/:slug/",
+      "destination": "/work/websites/wordpress/themes/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/themes/:slug/:path(.*)",
+      "destination": "/work/websites/wordpress/themes/:slug/:path",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/vpn",
+      "destination": "https://c4vpn-mostafas-projects-e0babb50.vercel.app/"
+    },
+    {
+      "source": "/vpn/",
+      "destination": "https://c4vpn-mostafas-projects-e0babb50.vercel.app/"
+    },
+    {
+      "source": "/vpn/:path*",
+      "destination": "https://c4vpn-mostafas-projects-e0babb50.vercel.app/:path*"
+    },
+    {
+      "source": "/vpn2",
+      "destination": "https://c4vpn-mostafas-projects-e0babb50.vercel.app/"
+    },
+    {
+      "source": "/vpn2/",
+      "destination": "https://c4vpn-mostafas-projects-e0babb50.vercel.app/"
+    },
+    {
+      "source": "/vpn2/:path*",
+      "destination": "https://c4vpn-mostafas-projects-e0babb50.vercel.app/:path*"
+    },
+    {
+      "source": "/",
+      "destination": "/Main.dc.html"
+    },
+    {
+      "source": "/lab",
+      "destination": "/Circuit.dc.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/about/",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/work/index.html"
+    },
+    {
+      "source": "/work/",
+      "destination": "/work/index.html"
+    },
+    {
+      "source": "/work/websites",
+      "destination": "/work/websites/index.html"
+    },
+    {
+      "source": "/work/websites/",
+      "destination": "/work/websites/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress",
+      "destination": "/work/websites/wordpress/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/",
+      "destination": "/work/websites/wordpress/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/themes",
+      "destination": "/work/websites/wordpress/themes/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/themes/",
+      "destination": "/work/websites/wordpress/themes/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/themes/:slug/",
+      "destination": "/api/themes?p=:slug"
+    },
+    {
+      "source": "/work/websites/wordpress/themes/:slug/:path(.*)",
+      "destination": "/api/themes?p=:slug/:path"
+    },
+    {
+      "source": "/work/websites/wordpress/portfolio",
+      "destination": "/work/websites/wordpress/portfolio/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/portfolio/",
+      "destination": "/work/websites/wordpress/portfolio/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/percentage",
+      "destination": "/work/websites/wordpress/percentage/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/percentage/",
+      "destination": "/work/websites/wordpress/percentage/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/percentage/commissions",
+      "destination": "/work/websites/wordpress/percentage/commissions/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/percentage/commissions/",
+      "destination": "/work/websites/wordpress/percentage/commissions/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/preview",
+      "destination": "/work/websites/wordpress/preview/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/preview/",
+      "destination": "/work/websites/wordpress/preview/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/preview/percentage",
+      "destination": "/work/websites/wordpress/preview/percentage/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/preview/percentage/",
+      "destination": "/work/websites/wordpress/preview/percentage/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/plans-changes",
+      "destination": "/work/websites/wordpress/plans-changes/index.html"
+    },
+    {
+      "source": "/work/websites/wordpress/plans-changes/",
+      "destination": "/work/websites/wordpress/plans-changes/index.html"
+    },
+    {
+      "source": "/themes/:slug/",
+      "destination": "/api/themes?p=:slug"
+    },
+    {
+      "source": "/themes/:slug/:path(.*)",
+      "destination": "/api/themes?p=:slug/:path"
+    }
+  ]
+}

@@ -1,1 +1,426 @@
-CONTENT_HERE
+<!doctype html>
+<html lang="fa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کدآرا | استودیو برنامه‌نویسی و طراحی — وب‌سایت، اپلیکیشن، ربات</title>
+<meta name="description" content="کدآرا یک استودیوی برنامه‌نویسی و طراحی است؛ وب‌سایت، فروشگاه آنلاین، وب‌اپلیکیشن، ربات، افزونه و بازی را با طراحی دقیق و تازه‌ترین فناوری می‌سازیم.">
+<meta name="keywords" content="استودیو برنامه‌نویسی, استودیو طراحی, طراحی سایت, طراحی فروشگاه آنلاین, برنامه‌نویسی وب, ساخت ربات تلگرام, افزونه وردپرس, طراحی سایت وردپرسی, کدآرا">
+<link rel="canonical" href="https://code-ara.ir/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="کدآرا">
+<meta property="og:title" content="کدآرا | استودیو برنامه‌نویسی و طراحی">
+<meta property="og:description" content="وب‌سایت، فروشگاه آنلاین، وب‌اپلیکیشن، ربات، افزونه و بازی؛ با طراحی دقیق و تازه‌ترین فناوری.">
+<meta property="og:url" content="https://code-ara.ir/">
+<meta property="og:image" content="https://code-ara.ir/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="کدآرا — استودیو برنامه‌نویسی و طراحی">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="کدآرا | استودیو برنامه‌نویسی و طراحی">
+<meta name="twitter:description" content="وب‌سایت، فروشگاه آنلاین، وب‌اپلیکیشن، ربات، افزونه و بازی؛ با طراحی دقیق و تازه‌ترین فناوری.">
+<meta name="twitter:image" content="https://code-ara.ir/assets/og-cover.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://code-ara.ir/#website","url":"https://code-ara.ir/","name":"کدآرا","alternateName":"Code-Ara","inLanguage":"fa-IR","publisher":{"@id":"https://code-ara.ir/#org"}},{"@type":"ProfessionalService","@id":"https://code-ara.ir/#org","name":"کدآرا","alternateName":"Code-Ara","url":"https://code-ara.ir/","logo":"https://code-ara.ir/logo.svg","image":"https://code-ara.ir/assets/og-cover.png","description":"استودیو برنامه‌نویسی و طراحی؛ وب‌سایت، فروشگاه آنلاین، وب‌اپلیکیشن، ربات، افزونه و تجربه‌های تعاملی.","areaServed":"IR","sameAs":["https://instagram.com/MostafaCodeara","https://t.me/MostafaCodeara","https://wa.me/MostafaCodeara"],"knowsLanguage":"fa-IR","makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"طراحی و توسعه وب‌سایت"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"طراحی فروشگاه آنلاین وردپرسی"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"توسعه وب‌اپلیکیشن"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"ساخت ربات و خودکارسازی"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"طراحی و توسعه بازی و تجربه‌های تعاملی"}}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&amp;family=Vazirmatn:wght@400;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+.disp,.brand,.hero-h1{font-family:'Baloo Bhaijaan 2',Vazirmatn,sans-serif}
+.grad{display:inline-block;background:linear-gradient(to left,#e8009a,#9b00e0 40%,#5b4bff 70%,#22b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,var(--gf,0)),rgba(255,255,255,calc(var(--gf,0)*.45)));backdrop-filter:blur(var(--gb,12px)) saturate(var(--gs,1.25));-webkit-backdrop-filter:blur(var(--gb,12px)) saturate(var(--gs,1.25));border-radius:var(--gr,28px);box-shadow:inset 0 0 0 1px rgba(255,255,255,var(--gbd,.45)),inset 0 1px 1px rgba(255,255,255,var(--gin,.5)),0 10px 30px rgba(60,40,110,var(--gsh,.08))}
+.glass:before{content:'';position:absolute;inset:0;border-radius:inherit;padding:var(--gbw,1px);pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,var(--gh,.95)),rgba(255,255,255,0) 35%,rgba(255,255,255,0) 68%,rgba(255,255,255,calc(var(--gh,.95)*.7)));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.cloud{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 30px;border-radius:40px;background:#fff;font-weight:700;font-size:14px;filter:drop-shadow(-3px 1px 5px #e98cf5) drop-shadow(3px 1px 5px #9cc4ff);transition:transform .25s}
+.cloud:hover{color:#08080c;transform:translateY(-2px)}
+.cloud.white{filter:drop-shadow(0 3px 7px #c9c6d6)}
+.cloud:before,.cloud:after{content:'';position:absolute;z-index:-1;background:#fff;border-radius:50%;width:38px;height:38px;top:-9px;left:20%}
+.cloud:after{width:30px;height:30px;left:auto;right:16%;top:auto;bottom:-7px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.kick{display:inline-flex;align-items:center;gap:10px;font:700 13px Vazirmatn,sans-serif;color:#5d5580}
+.kick i{width:26px;height:2px;border-radius:2px;background:linear-gradient(to left,#e8009a,#8b00f0,#22b8ff);display:block;flex:none}
+.sec-h{font-size:44px;line-height:1.5;font-weight:800;font-family:'Baloo Bhaijaan 2',Vazirmatn,sans-serif}
+.pcb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.75}
+.solid{position:relative;background:#f6f7fb}
+.solid:before,.solid:after{content:'';position:absolute;left:0;right:0;height:110px;pointer-events:none;z-index:1}
+.solid:before{top:-110px;background:linear-gradient(to top,#f6f7fb 12%,rgba(246,247,251,0))}
+.solid:after{bottom:-110px;background:linear-gradient(to bottom,#f6f7fb 12%,rgba(246,247,251,0))}
+.solid>.wrap{position:relative;z-index:2}
+.scene{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;box-sizing:border-box}
+/* statement */
+.statement{padding:90px 0 0}
+.statement:before{content:'';position:absolute;left:0;right:0;bottom:0;height:76%;background:linear-gradient(to top,#f6f7fb 0%,rgba(246,247,251,.92) 34%,rgba(246,247,251,0) 100%);pointer-events:none}
+.st-in{position:relative;z-index:1;padding-bottom:7vh;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.st-k{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:30px;background:rgba(255,255,255,.76);border:1px solid #fff;font-weight:700;font-size:13px;color:#2b2545;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(60,40,110,.08)}
+.st-k i{width:8px;height:8px;border-radius:50%;background:linear-gradient(45deg,#e8009a,#12e4fa);box-shadow:0 0 0 4px rgba(139,0,240,.12);flex:none}
+.st-h{font-size:clamp(32px,4.4vw,64px);line-height:1.55;font-weight:800;max-width:1120px}
+.st-p{font-size:17px;line-height:2.1;max-width:620px;color:#2f2c3f}
+.cue{display:flex;flex-direction:column;align-items:center;align-self:center;gap:10px;font-size:13px;font-weight:700;color:#5d5580;margin-top:6px;text-align:center}
+.cue-line{--ch:54px;position:relative;width:2px;height:var(--ch);border-radius:2px;background:rgba(139,0,240,.16);overflow:hidden;display:block;flex:none}
+.cue-line i{position:absolute;top:-22px;left:0;width:2px;height:22px;border-radius:2px;background:linear-gradient(to bottom,#e8009a,#8b00f0,#22b8ff);animation:cue 1.9s linear infinite}
+@keyframes cue{from{top:-22px}to{top:var(--ch)}}
+/* services */
+.services{padding:110px 0 104px}
+.svc-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:72px;align-items:start}
+.svc-intro{position:sticky;top:104px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.svc-intro p{font-size:15.5px;line-height:2.1;color:#3b384c;max-width:400px}
+.routes{list-style:none;margin:0;padding:0 30px 0 0;position:relative}
+.routes:before{content:'';position:absolute;right:6px;top:34px;bottom:34px;width:2px;border-radius:2px;background:linear-gradient(to bottom,#22b8ff,#8b00f0 45%,#e8009a)}
+.routes li{position:relative;border-top:1px solid #e1deee}
+.routes li:last-child{border-bottom:1px solid #e1deee}
+.routes li:before{content:'';position:absolute;right:-28px;top:50%;margin-top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #b9a9ea;box-sizing:border-box;transition:.25s;z-index:1}
+.routes li:hover:before,.routes li:focus-within:before{background:linear-gradient(45deg,#e8009a,#8b00f0);border-color:#fff;box-shadow:0 0 0 4px rgba(139,0,240,.16)}
+.route{display:grid;grid-template-columns:50px 1fr 40px;align-items:center;gap:18px;padding:23px 8px 23px 4px;transition:background .25s;border-radius:14px}
+.route:hover,.route:focus-visible{background:linear-gradient(to left,rgba(139,0,240,.06),rgba(255,255,255,0))}
+.r-num{font:700 15px 'JetBrains Mono',monospace;color:#8b00f0;opacity:.65}
+.r-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.r-body b{font-size:20px;font-weight:800;line-height:1.55;transition:color .25s}
+.route:hover .r-body b{color:#5a12c9}
+.r-body span{font-size:14.5px;line-height:1.9;color:#4a475c}
+.r-go{width:40px;height:40px;border-radius:50%;border:1px solid #d9d4ec;display:flex;align-items:center;justify-content:center;font-size:18px;color:#5d5580;transition:.25s;background:rgba(255,255,255,.6)}
+.route:hover .r-go{background:linear-gradient(135deg,#8b00f0,#e8009a);border-color:transparent;color:#fff;box-shadow:0 8px 20px rgba(139,0,240,.28);transform:translateX(-4px)}
+.wp-band{position:relative;z-index:2;margin-top:70px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:34px 40px;border-radius:28px;overflow:hidden;color:#fff;background:radial-gradient(120% 170% at 100% 0%,#3a1466 0%,#1b1238 48%,#0f0d22 100%);box-shadow:0 22px 50px rgba(30,18,70,.28)}
+.wp-band:before{content:'';position:absolute;inset:0;background:linear-gradient(to left,rgba(232,0,154,.18),transparent 42%,rgba(34,184,255,.15));pointer-events:none}
+.wp-band:after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(to left,#e8009a,#8b00f0 45%,#22b8ff)}
+.wp-k{position:relative;font:700 12px 'JetBrains Mono',Vazirmatn,monospace;padding:7px 14px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#dcd4ff;white-space:nowrap}
+.wp-band b{position:relative;font-size:21px;font-weight:800;line-height:1.7;flex:1;min-width:240px}
+.wp-l{position:relative;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#8fe9ff;white-space:nowrap;transition:color .25s}
+.wp-band:hover .wp-l{color:#fff}
+/* process */
+.proc{position:relative;height:400vh;height:400svh}
+.proc-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:96px 0 26px;box-sizing:border-box;pointer-events:none}
+.proc-head{width:100%;max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.proc-k{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:30px;background:rgba(255,255,255,.76);border:1px solid #fff;font-weight:700;font-size:13px;color:#2b2545;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(60,40,110,.08)}
+.proc-k i{width:8px;height:8px;border-radius:50%;background:linear-gradient(45deg,#e8009a,#12e4fa);flex:none}
+.proc-hint{font-size:12.5px;color:#5d5580;font-weight:700;background:rgba(255,255,255,.6);padding:6px 12px;border-radius:20px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.proc-foot{width:100%;max-width:1030px;margin:0 auto;padding:0 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px}
+.proc-card{padding:26px 32px;--gf:.82;--gb:16px}
+.proc-body{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:center}
+.proc-num{font-size:66px;font-weight:800;line-height:1.1;background:linear-gradient(to bottom,#e8009a,#7a2bff 55%,#22b8ff);-webkit-background-clip:text;background-clip:text;color:transparent;min-width:96px;text-align:center}
+.proc-tx h3{font-size:25px;font-weight:800;margin-bottom:6px}
+.proc-tx p{font-size:15px;line-height:2;color:#33304a;max-width:680px}
+.step-in{animation:stepIn .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes stepIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.proc-rail{display:flex;gap:8px}
+.pri{flex:1;display:flex;flex-direction:column;gap:7px;font-size:12.5px;font-weight:700;color:#6a6390;transition:color .3s}
+.pri i{display:block;height:4px;border-radius:4px;background:rgba(139,0,240,.16);position:relative;overflow:hidden}
+.pri[data-on="true"] i:after{content:'';position:absolute;inset:0;background:linear-gradient(to left,#e8009a,#8b00f0,#22b8ff);transform-origin:100% 50%;animation:rail .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rail{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pri[data-on="true"]{color:#1d1838}
+.pri em{font-style:normal}
+.mark{position:absolute;left:0;right:0;height:1px;pointer-events:none}
+/* why */
+.why{padding:110px 0 104px}
+.why-head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px 64px;align-items:end;margin-bottom:60px}
+.why-head .sec-h{margin-top:14px}
+.why-head p{font-size:15.5px;line-height:2.1;color:#3b384c;padding-bottom:6px}
+.principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.pr{position:relative;border-top:2px solid #dcd9ea;padding-top:26px}
+.pr:before{content:'';position:absolute;top:-2px;inset-inline-start:0;height:2px;width:0;background:linear-gradient(to left,#e8009a,#8b00f0,#22b8ff);transition:width .45s ease}
+.pr:hover:before{width:100%}
+.pr:nth-child(even){margin-top:42px}
+.pr-w{display:block;font-size:44px;font-weight:800;line-height:1.35;margin-bottom:4px}
+.pr h3{font-size:18px;font-weight:800;margin-bottom:10px}
+.pr p{font-size:14.5px;line-height:2;color:#3d3a4d}
+.manifesto{margin:100px auto 0;max-width:980px;text-align:center;font-weight:800;font-size:clamp(28px,3.5vw,50px);line-height:1.8}
+.q-mark{display:flex;justify-content:center;margin-bottom:24px}
+/* contact */
+.contact{justify-content:center;padding:120px 0 90px;text-align:center}
+.contact:before{content:'';position:absolute;inset:0;background:radial-gradient(56% 52% at 50% 52%,rgba(246,247,251,.97) 0%,rgba(246,247,251,.9) 46%,rgba(246,247,251,0) 100%);pointer-events:none}
+.ct-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:20px;padding:0 24px}
+.ct-h{font-size:clamp(38px,5vw,68px);line-height:1.5;font-weight:800}
+.ct-in p{font-size:16px;line-height:2.05;max-width:520px;color:#2f2c3f}
+.ct-row{display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;margin-top:6px}
+.cta-big{min-height:54px;font-size:16px;padding:0 36px;gap:9px}
+.cta-big svg,.ch svg{width:20px;height:20px;display:block;flex:0 0 auto}
+.ct-ch{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.ch{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:40px;background:#fff;border:1px solid #ddd8ee;color:#17132b;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(30,20,70,.05);transition:border-color .2s,transform .2s,box-shadow .2s}
+.ch:hover{border-color:#b9a6f2;transform:translateY(-1px);box-shadow:0 8px 18px rgba(110,60,220,.14)}
+.ch svg{color:#6a2be0}
+.ct-handle{font-size:13px;color:#5f5a7c;line-height:1.9}
+.ct-handle bdi{font-family:'JetBrains Mono',Vazirmatn,monospace;font-weight:700;font-size:13px;color:#17132b}
+.links a:hover,.foot a:hover{color:#8b00f0}
+@media (max-width:1100px){
+.hero-in{padding:0 28px!important}
+.hero-card{background:rgba(246,247,251,.9);max-width:520px!important;padding:22px 26px 32px!important;gap:18px!important}
+.hero-h1{font-size:46px!important;line-height:1.3!important}
+.hero p{font-size:16px!important}
+.sec-h{font-size:38px}
+.svc-grid{grid-template-columns:1fr;gap:34px}
+.svc-intro{position:static;max-width:620px}
+.services{padding:90px 0 90px}
+.why-head{grid-template-columns:1fr;gap:14px;align-items:start;margin-bottom:44px}
+.principles{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}
+.pr:nth-child(even){margin-top:0}
+.pr-w{font-size:40px}
+.manifesto{margin-top:76px}
+.proc-card{padding:22px 24px}
+.ct-h{font-size:52px}
+}
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+.hero{align-items:center!important}
+.hero-in{margin:0!important;padding:92px 28px 0 40vw!important;max-width:none!important;width:100%!important}
+.hero-card{max-width:none!important;width:100%;padding:24px 26px 28px!important;gap:18px!important;--gf:.62}
+.hero-h1{font-size:clamp(30px,5vw,42px)!important;line-height:1.45!important}
+}
+@media (max-width:700px){
+.links{display:none!important}
+.wrap{padding:0 16px}
+.nav{top:8px!important;height:56px!important;margin:10px 12px -66px!important;padding:0 14px!important;gap:12px!important;border-radius:32px!important}
+.hero{height:auto!important;min-height:100vh;min-height:100svh;padding:0 0 18px!important;box-sizing:border-box;align-items:flex-start!important}
+.hero-in{margin:0!important;max-width:none!important;padding:86px 10px 0 38vw!important}
+.hero-card{max-width:none!important;width:100%;padding:16px 14px 18px!important;gap:12px!important;border-radius:24px!important;--gf:.55}
+.hero-h1{font-size:clamp(19px,5.9vw,24px)!important;line-height:1.6!important}
+.hero p{font-size:12.5px!important;line-height:1.9!important}
+.hero-cta{gap:10px!important;flex-direction:column!important;align-items:stretch!important;padding-top:2px!important}
+.hero-cta .cloud{min-height:40px;font-size:12.5px;padding:0 14px;width:100%}
+.sec-h{font-size:27px;line-height:1.55}
+.kick{font-size:12px}
+.statement{padding:70px 0 0}
+.statement:before{height:84%}
+.st-in{position:relative;z-index:1;padding:0 18px 54px;gap:16px}
+.st-h{font-size:28px;line-height:1.7}
+.st-p{font-size:14.5px;line-height:2}
+.cue-line{--ch:40px}
+.services{padding:56px 0 58px}
+.svc-intro{gap:14px}
+.svc-intro p{font-size:14px;line-height:2}
+.routes{padding:0 22px 0 0}
+.routes:before{right:4px;top:24px;bottom:24px}
+.routes li:before{right:-21px;width:8px;height:8px;margin-top:-4px}
+.route{grid-template-columns:36px 1fr 34px;gap:10px;padding:17px 4px}
+.r-num{font-size:13px}
+.r-body b{font-size:16.5px}
+.r-body span{font-size:13.5px;line-height:1.85}
+.r-go{width:34px;height:34px;font-size:15px}
+.wp-band{margin-top:40px;padding:24px 20px;gap:12px;border-radius:22px;flex-direction:column;align-items:flex-start}
+.wp-band b{font-size:16.5px;flex:none;min-width:0}
+.wp-l{font-size:13.5px}
+.proc-sticky{padding:76px 0 12px}
+.proc-head{padding:0 16px}
+.proc-hint{display:none}
+.proc-foot{padding:0 12px;gap:10px}
+.proc-card{padding:16px 16px}
+.proc-body{grid-template-columns:auto 1fr;gap:6px 14px}
+.proc-num{font-size:44px;min-width:62px}
+.proc-tx h3{font-size:18px;margin-bottom:4px}
+.proc-tx p{font-size:13.5px;line-height:1.85}
+.pri{font-size:11px;gap:5px}
+.pri em{display:none}
+.why{padding:56px 0 58px}
+.why-head{margin-bottom:30px}
+.principles{grid-template-columns:1fr;gap:28px}
+.pr{padding-top:20px}
+.pr-w{font-size:34px}
+.pr h3{font-size:17px;margin-bottom:6px}
+.pr p{font-size:14px;line-height:1.95}
+.manifesto{margin-top:52px;font-size:23px;line-height:1.9}
+.q-mark{margin-bottom:16px}
+.contact{padding:96px 0 64px}
+.contact:before{background:radial-gradient(78% 50% at 50% 50%,rgba(246,247,251,.97) 0%,rgba(246,247,251,.9) 52%,rgba(246,247,251,0) 100%)}
+.ct-in{padding:0 16px;gap:14px}
+.ct-h{font-size:33px;line-height:1.6}
+.ct-in p{font-size:14.5px;line-height:2}
+.ct-row{gap:14px}
+.cta-big{min-height:50px;font-size:15px;padding:0 30px}
+.ch{min-height:44px;padding:0 16px;font-size:13.5px}
+.foot{padding:24px 18px!important;gap:14px!important}
+.foot>div:first-child{font-size:12px}
+.solid:before,.solid:after{height:60px}
+.solid:before{top:-60px}
+.solid:after{bottom:-60px}
+}
+@media (max-width:400px){
+.sec-h{font-size:24px}
+.st-h{font-size:25px}
+.proc-num{font-size:38px;min-width:54px}
+.r-body b{font-size:15.5px}
+.pr-w{font-size:30px}
+.ct-h{font-size:29px}
+}
+@media (max-width:340px){.hero-in{padding-left:37vw!important}.hero-h1{font-size:18.5px!important}}
+</style>
+</helmet>
+<div dir="rtl" style="position:relative;height:100vh;height:100dvh;overflow:hidden;background:#f6f7fb;color:#08080c;font-family:Vazirmatn,sans-serif">
+<svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0"><defs><pattern id="pcb" width="460" height="380" patternUnits="userSpaceOnUse"><path d="M20 0V150H130M0 250H90V330M460 60H380V190M250 0V40H330M300 380V300H420" fill="none" stroke="#dbd8ec" stroke-width="2"></path><g fill="none" stroke="#d5d0ea" stroke-width="2"><circle cx="137" cy="150" r="7"></circle><circle cx="90" cy="337" r="7"></circle><circle cx="380" cy="197" r="7"></circle><circle cx="337" cy="40" r="7"></circle></g></pattern></defs><rect width="100%" height="100%" fill="url(#pcb)"></rect></svg>
+<div style="position:absolute;inset:0"><dc-import name="Circuit" site="{{ yes }}" progress="{{ progress }}" hero="{{ hero }}" cam="{{ cam }}" hint-size="100%,100%"></dc-import></div>
+
+<div ref="{{ sc }}" onScroll="{{ onScroll }}" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth">
+<nav class="glass nav" style="position:sticky;top:14px;z-index:6;max-width:1140px;margin:14px auto -80px;border-radius:40px;height:64px;display:flex;align-items:center;gap:30px;padding:0 24px;--gf:.55;--gb:14px">
+<a href="#top" style="display:flex;gap:8px;align-items:center;margin-left:auto"><img src="/logo.svg" alt="" width="26" height="30" style="display:block;height:30px;width:auto"><b class="grad brand" style="font-size:24px">کدآرا</b></a>
+<div class="links" style="display:flex;gap:30px;font-weight:700;font-size:14px"><a href="/work">خدمات</a><a href="/work/websites/wordpress">تعرفه‌ها</a><a href="/about">درباره ما</a><a href="#process">فرایند</a></div>
+<a class="cloud" href="/contact">شروع پروژه</a>
+</nav>
+
+<section id="top" class="hero" data-cam="3.1416,1.5705,9.4,0,0" style="height:100vh;min-height:600px;display:flex;align-items:center">
+<div class="hero-in" style="width:100%;max-width:1360px;margin:40px auto 0;padding:0 40px">
+<div class="glass hero-card" style="max-width:560px;padding:20px 24px 34px;display:flex;flex-direction:column;gap:22px">
+<h1 class="hero-h1" style="font-size:60px;line-height:1.25;font-weight:800">آینده‌ی دیجیتال را<br><span class="grad">{{ word }}</span><br>می‌آراییم.</h1>
+<p style="font-size:17px">کدآرا یک استودیوی برنامه‌نویسی و طراحی است؛ هر ایده را در دنیای دیجیتال — از وب‌سایت و اپلیکیشن تا ربات و بازی — با نگاهی جلوتر از امروز شکل می‌دهیم.</p>
+<div class="hero-cta" style="display:flex;gap:26px;flex-wrap:wrap;padding-top:8px"><a class="cloud" href="/contact">شروع پروژه</a><a class="cloud white" href="#why">چرا کدآرا؟</a></div>
+</div></div>
+</section>
+
+<section id="idea" class="scene statement" data-cam="2.45,.46,25,.4,3.0">
+<div class="wrap st-in">
+<span class="st-k"><i></i>مدار کدآرا</span>
+<h2 class="st-h disp">هر ایده، یک سیگنال است؛<br><span class="grad">کار ما نشاندنِ آن بر مدارِ درست است.</span></h2>
+<p class="st-p">از نخستین گفت‌وگو تا تحویل، یک مسیر روشن پیش رو داریم: شناخت، طراحی، ساخت و همراهی. با پایین رفتن، این مسیر را روی مدار تماشا کنید.</p>
+<div class="cue"><span>مسیر را دنبال کنید</span><span class="cue-line"><i></i></span></div>
+</div>
+</section>
+
+<section id="services" class="solid services">
+<svg class="pcb" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pcb)"></rect></svg>
+<div class="wrap">
+<div class="svc-grid">
+<div class="svc-intro">
+
+<h2 class="sec-h">هشت مسیر، یک خروجی:<br><span class="grad">محصولی که کار می‌کند.</span></h2>
+<p>هر پروژه از یکی از این مسیرها شروع می‌شود؛ و اگر لازم باشد، چند مسیر را با هم ترکیب می‌کنیم. برای نمونه، فروشگاهی که ربات پشتیبانی و داشبورد فروش هم دارد.</p>
+<a class="cloud white" href="/work">همه‌ی خدمات</a>
+</div>
+<ol class="routes">
+<li><a class="route" href="/work/websites"><span class="r-num">۰۱</span><span class="r-body"><b>وب‌سایت و فروشگاه آنلاین</b><span>سایت شرکتی، فروشگاهی و چندزبانه؛ سریع، امن و آماده‌ی رشد.</span></span><span class="r-go" aria-hidden="true">←</span></a></li>
+<li><a class="route" href="/work#webapp"><span class="r-num">۰۲</span><span class="r-body"><b>وب‌اپلیکیشن و داشبورد</b><span>سامانه‌های تحت وب، پنل مدیریت و ابزارهای داخلی که کار روزمره را ساده‌تر می‌کنند.</span></span><span class="r-go" aria-hidden="true">←</span></a></li>
+<li><a class="route" href="/work#bots"><span class="r-num">۰۳</span><span class="r-body"><b>ربات و خودکارسازی</b><span>ربات تلگرام، بله و واتساپ برای فروش، پاسخ‌گویی و اطلاع‌رسانی؛ در تمام ساعات.</span></span><span class="r-go" aria-hidden="true">←</span></a></li>
+<li><a class="route" href="/work#plugins"><span class="r-num">۰۴</span><span class="r-body"><b>افزونه و ابزار اختصاصی</b><span>افزونه‌ی وردپرس، اسکریپت و ابزاری که دقیقاً برای نیاز شما نوشته می‌شود.</span></span><span class="r-go" aria-hidden="true">←</span></a></li>
+<li><a class="route" href="/work#games"><span class="r-num">۰۵</span><span class="r-body"><b>بازی و تجربه‌ی تعاملی</b><span>بازی مرورگری و تجربه‌های سه‌بعدی؛ جایی که خلاقیت و مهندسی به هم می‌رسند.</span></span><span class="r-go" aria-hidden="true">←</span></a></li>
+<li><a class="route" href="/work#ux"><span class="r-num">۰۶</span><span class="r-body"><b>رابط و تجربه‌ی کاربری</b><span>از وایرفریم تا سیستم طراحی؛ مسیری روشن که کاربر را سردرگم نمی‌کند.</span></span><span class="r-go" aria-hidden="true">←</span></a></li>
+<li><a class="route" href="/work#growth"><span class="r-num">۰۷</span><span class="r-body"><b>سئو و رشد دیجیتال</b><span>ساختار فنی، محتوا و سرعت؛ تا سایت در نتایج گوگل دیده شود و مخاطب درست را جذب کند.</span></span><span class="r-go" aria-hidden="true">←</span></a></li>
+<li><a class="route" href="/work#care"><span class="r-num">۰۸</span><span class="r-body"><b>پشتیبانی و نگهداری</b><span>میزبانی، به‌روزرسانی و پایش ماهانه؛ تا سایت همیشه امن و در دسترس بماند.</span></span><span class="r-go" aria-hidden="true">←</span></a></li>
+</ol>
+</div>
+<a class="wp-band" href="/work/websites/wordpress">
+<span class="wp-k">فروشگاه وردپرسی</span>
+<b>سه پلن شفاف برای شروع: معمولی، اختصاصی و درصدی.</b>
+<span class="wp-l">دیدن پلن‌ها و مقایسه ←</span>
+</a>
+</div>
+</section>
+
+<section id="process" class="proc">
+<div class="proc-sticky">
+<div class="proc-head"><span class="proc-hint">با اسکرول پیش بروید</span></div>
+<div class="proc-foot">
+<div class="glass proc-card">
+<sc-if value="{{ p0 }}"><div class="proc-body step-in"><div class="proc-num disp">۰۱</div><div class="proc-tx"><h3>شناخت و گفت‌وگو</h3><p>هدف، مخاطب و معیار موفقیت را روشن می‌کنیم؛ پیش از آنکه اولین خط نوشته شود، تصویر روشنی از مقصد داریم.</p></div></div></sc-if>
+<sc-if value="{{ p1 }}"><div class="proc-body step-in"><div class="proc-num disp">۰۲</div><div class="proc-tx"><h3>طراحی و نمونه‌ی اولیه</h3><p>ایده را به نمونه‌ی دیدنی و قابل کلیک تبدیل می‌کنیم؛ در چند روز، نه چند هفته.</p></div></div></sc-if>
+<sc-if value="{{ p2 }}"><div class="proc-body step-in"><div class="proc-num disp">۰۳</div><div class="proc-tx"><h3>ساخت و آزمون</h3><p>هر بخش نوشته، آزموده و بازبینی می‌شود؛ با تازه‌ترین ابزارهای توسعه، تا کیفیتِ توافق‌شده به دست بیاید.</p></div></div></sc-if>
+<sc-if value="{{ p3 }}"><div class="proc-body step-in"><div class="proc-num disp">۰۴</div><div class="proc-tx"><h3>تحویل و همراهی</h3><p>آنلاین می‌شویم و کنارتان می‌مانیم؛ پایش، به‌روزرسانی و رفع مشکل، بخشی از تعهد ماست.</p></div></div></sc-if>
+</div>
+<div class="proc-rail" aria-hidden="true">
+<span class="pri" data-on="{{ p0 }}"><i></i><b>۰۱</b><em>شناخت</em></span>
+<span class="pri" data-on="{{ p1 }}"><i></i><b>۰۲</b><em>طراحی</em></span>
+<span class="pri" data-on="{{ p2 }}"><i></i><b>۰۳</b><em>ساخت</em></span>
+<span class="pri" data-on="{{ p3 }}"><i></i><b>۰۴</b><em>همراهی</em></span>
+</div>
+</div>
+</div>
+<i class="mark" data-cam="3.14,1.30,27,0,2.5" aria-hidden="true" style="top:21.875%"></i>
+<i class="mark" data-cam="4.05,.66,21,.2,2.8" aria-hidden="true" style="top:40.625%"></i>
+<i class="mark" data-cam="3.35,.88,15.5,0,.6" aria-hidden="true" style="top:59.375%"></i>
+<i class="mark" data-cam="3.85,.44,30,0,1.5" aria-hidden="true" style="top:78.125%"></i>
+</section>
+
+<section id="why" class="solid why" data-cam="3.1416,.5,21,0,2.0">
+<svg class="pcb" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pcb)"></rect></svg>
+<div class="wrap">
+<div class="why-head">
+<div><h2 class="sec-h">چهار اصل،<br><span class="grad">یک روش کار.</span></h2></div>
+<p>کدآرا در نقطه‌ی تلاقی سه چیز ایستاده است: نگاه طراحی، مهندسی دقیق و ابزارهایی که تازه‌ترین دستاوردهای فناوری را به کار می‌گیرند. این چهار اصل، همان چیزی است که در هر پروژه تکرار می‌شود.</p>
+</div>
+<div class="principles">
+<div class="pr"><span class="pr-w disp grad">پیشرو</span><h3>همگام با تازه‌ترین فناوری</h3><p>هوش مصنوعی و ابزارهای نوین در قلب فرایند ما جای دارند؛ با سلیقه‌ی انسانی و بازبینی دقیق، برای نتیجه‌ای که واقعاً بهتر است.</p></div>
+<div class="pr"><span class="pr-w disp grad">خوش‌فکر</span><h3>خلق، نه تکرار</h3><p>هیچ دو پروژه‌ای یکی نیست. هر طرح از شناخت مسئله‌ی شما آغاز می‌شود و با جزئیاتی تمام می‌شود که دیده می‌شوند.</p></div>
+<div class="pr"><span class="pr-w disp grad">هوشمند</span><h3>انتخاب درست، نه انتخاب زیاد</h3><p>میان گزینه‌های بی‌شمار، مسیر کوتاه‌تر و مطمئن‌تر را می‌شناسیم و همان را پیشنهاد می‌دهیم؛ ساده، استوار و آماده‌ی رشد.</p></div>
+<div class="pr"><span class="pr-w disp grad">همراه</span><h3>همراهیِ بلندمدت</h3><p>تحویل، پایان کار نیست. پایش، به‌روزرسانی و پشتیبانی را ادامه می‌دهیم تا محصول شما همیشه در بهترین وضعیت بماند.</p></div>
+</div>
+<blockquote class="manifesto disp">
+<div class="q-mark" aria-hidden="true"><svg width="132" height="16" viewBox="0 0 132 16" fill="none"><path d="M2 8h44M86 8h44" stroke="#cfc9e6" stroke-width="2" stroke-linecap="round"></path><circle cx="52" cy="8" r="3.5" fill="#fff" stroke="#8b00f0" stroke-width="2"></circle><circle cx="80" cy="8" r="3.5" fill="#fff" stroke="#e8009a" stroke-width="2"></circle><rect x="59" y="3" width="14" height="10" rx="5" fill="url(#qg)"></rect><defs><linearGradient id="qg" x1="0" y1="0" x2="14" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#e8009a"></stop><stop offset="1" stop-color="#22b8ff"></stop></linearGradient></defs></svg></div>
+ابزارها عوض می‌شوند؛<br><span class="grad">آنچه می‌ماند، نگاهِ سازنده است.</span>
+</blockquote>
+</div>
+</section>
+
+
+
+<footer class="foot" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:30px 56px;border-top:1px solid #dddbe8;background:rgba(246,247,251,.92);font-size:13px;position:relative;z-index:2">
+<div><b class="grad brand" style="font-size:18px">کدآرا</b> © ۱۴۰۵ — استودیوی برنامه‌نویسی و طراحی</div>
+<div style="display:flex;gap:24px"><a href="/work">خدمات</a><a href="/work/websites/wordpress">تعرفه‌ها</a><a href="/about">درباره ما</a><a href="/contact">تماس</a></div>
+<div style="font-size:11px;opacity:.75">همگام با تازه‌ترین فناوری، با نگاهی انسانی.</div>
+</footer>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":700}}'>
+class Component extends DCLogic {
+  state = { i: 0, step: 0 };
+  camKeys = null;
+  setSc = (e) => { if (e) this.scroller = e; };
+  progress = () => {
+    const s = this.scroller;
+    if (!s) return 0;
+    if (s.scrollHeight !== this._sh) { this._sh = s.scrollHeight; this.measure(); }
+    return s.scrollTop / Math.max(1, s.scrollHeight - s.clientHeight);
+  };
+  hero = () => { const s = this.scroller; return s ? s.clientHeight / Math.max(1, s.scrollHeight - s.clientHeight) : .12; };
+  cam = () => this.camKeys;
+  measure = () => {
+    const s = this.scroller; if (!s) return;
+    const total = Math.max(1, s.scrollHeight - s.clientHeight), vh = s.clientHeight, sr = s.getBoundingClientRect(), st = s.scrollTop;
+    const keys = [];
+    s.querySelectorAll('[data-cam]').forEach((el) => {
+      const r = el.getBoundingClientRect(), c = el.dataset.cam.split(',').map(Number);
+      if (c.length < 5) return;
+      const p = (r.top - sr.top + st + r.height / 2 - vh / 2) / total;
+      keys.push([Math.max(0, Math.min(1, p)), ...c.slice(0, 5)]);
+    });
+    if (keys.length < 2) return;
+    keys.sort((a, b) => a[0] - b[0]);
+    if (keys[0][0] > 0) keys.unshift([0, ...keys[0].slice(1)]);
+    if (keys[keys.length - 1][0] < 1) keys.push([1, ...keys[keys.length - 1].slice(1)]);
+    this.camKeys = keys;
+  };
+  onScroll = () => {
+    const s = this.scroller; if (!s) return;
+    const sec = s.querySelector('#process'); if (!sec) return;
+    const r = sec.getBoundingClientRect(), sr = s.getBoundingClientRect();
+    const range = Math.max(1, r.height - s.clientHeight);
+    const u = -(r.top - sr.top) / range;
+    const step = Math.max(0, Math.min(3, Math.floor(u * 4)));
+    if (step !== this.state.step) this.setState({ step });
+  };
+  renderVals() {
+    const w = ['با نگاهی جلوتر', 'با طراحیِ اختصاصی', 'با تازه‌ترین فناوری', 'با همراهیِ بلندمدت'];
+    const st = this.state.step;
+    return { word: w[this.state.i % 4], sc: this.setSc, progress: this.progress, hero: this.hero, cam: this.cam, onScroll: this.onScroll, yes: true,
+      p0: st === 0, p1: st === 1, p2: st === 2, p3: st === 3 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState((s) => ({ i: s.i + 1 })), 2600);
+    this.measure(); this.onScroll();
+    requestAnimationFrame(() => { this.measure(); this.onScroll(); });
+    this.rt = null;
+    this.onRz = () => { clearTimeout(this.rt); this.rt = setTimeout(() => { this.measure(); this.onScroll(); }, 120); };
+    window.addEventListener('resize', this.onRz);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.measure());
+  }
+  componentWillUnmount() { clearInterval(this.timer); clearTimeout(this.rt); window.removeEventListener('resize', this.onRz); }
+}
+</script>
+<script src="/assets/notice.js" defer></script>
+<script src="/assets/chat.js" defer></script>
+</body>
+</html>

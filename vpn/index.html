@@ -683,7 +683,7 @@ async function load() {
     isDemo = false;
   } catch {
     DATA = DEMO;
-    isDemo = false;
+    isDemo = true;
   }
   ALL = [...(DATA.configs || []), ...(DATA.others || [])];
   applyLang();
