@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN Config Hub — کانفیگ‌های سالم</title>
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111a2e; --panel2:#16223c; --line:#223158; --txt:#e6edf7; --mut:#8fa3c4;
+    --grn:#34d399; --amb:#fbbf24; --red:#f87171; --blu:#60a5fa; --acc:#22c55e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--txt)}
+  header{background:linear-gradient(180deg,#0e1730,#0b1220);border-bottom:1px solid var(--line)}
+  .wrap{max-width:1080px;margin:0 auto;padding:18px 16px}
+  .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  h1{margin:0;font-size:22px}
+  .sub{color:var(--mut);font-size:13px;margin-top:4px}
+  .top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .top-actions #refreshMeta{margin:0}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:110px}
+  .stat b{font-size:20px;display:block}
+  .stat span{color:var(--mut);font-size:12px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  select,input[type=search]{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:14px}
+  input[type=search]{flex:1;min-width:180px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .tab{background:var(--panel);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
+  .tab.on{background:var(--acc);color:#04150a;border-color:var(--acc);font-weight:700}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .btn{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;font-size:14px}
+  .btn:hover{border-color:var(--blu)}
+  .btn.pri{background:var(--acc);color:#04150a;border-color:var(--acc);font-weight:700}
+  .btn:disabled{opacity:.45;cursor:default}
+  .note{color:var(--mut);font-size:12.5px;margin-top:10px;line-height:1.9}
+  footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center;padding:18px 14px}
+  footer a{color:var(--blu);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .banner{margin-top:14px;border:1px solid var(--amb);color:var(--amb);background:#2a2103;border-radius:10px;padding:10px 14px;font-size:13px;display:none}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:12px;padding:12px 14px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .badge{font-size:11px;border-radius:999px;padding:3px 9px;border:1px solid}
+  .b-stable{color:var(--grn);border-color:var(--grn);background:#052e22}
+  .b-unstable{color:var(--amb);border-color:var(--amb);background:#2a2103}
+  .b-dead{color:var(--red);border-color:var(--red);background:#2b0d0d}
+  .b-untested{color:var(--mut);border-color:var(--mut);background:#131a29}
+  .lat{font-weight:700;font-variant-numeric:tabular-nums}
+  .lat.good{color:var(--grn)} .lat.mid{color:var(--amb)} .lat.bad{color:var(--red)} .lat.none{color:var(--mut)}
+  .nm{font-weight:600;word-break:break-all}
+  .meta{color:var(--mut);font-size:12px;margin-top:6px;display:flex;flex-wrap:wrap;gap:10px}
+  .meta a{color:var(--blu);text-decoration:none}
+  .dots{letter-spacing:1px}
+  .dots .p{color:var(--grn)} .dots .f{color:var(--red)}
+  .grow{flex:1}
+  .iconbtn{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:7px 11px;cursor:pointer;font-size:13px}
+  .iconbtn:hover{border-color:var(--acc)}
+  details.help{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+  details.help summary{cursor:pointer;font-weight:700}
+  details.help li{margin:6px 0;color:var(--mut);line-height:1.9}
+  details.help code{background:#0a0f1e;border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--txt);direction:ltr;display:inline-block}
+  #toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);background:var(--acc);color:#04150a;font-weight:700;padding:11px 20px;border-radius:999px;display:none;z-index:9}
+  .empty{color:var(--mut);text-align:center;padding:40px 10px}
+  .skeleton{position:relative;display:block;overflow:hidden;background:#1b2740;border-radius:7px}
+  .skeleton::after{position:absolute;inset:0;content:"";transform:translateX(-100%);background:linear-gradient(100deg,transparent 20%,#ffffff20 48%,transparent 76%);animation:skeleton-shimmer 1.5s infinite}
+  @keyframes skeleton-shimmer{to{transform:translateX(100%)}}
+  .stat .skeleton{margin-bottom:7px}
+  .skeleton-number{width:62px;height:22px}
+  .skeleton-label{width:76px;height:12px;margin-bottom:0!important}
+  .skeleton-tab{height:32px;width:82px;border-color:transparent;background:#1b2740}
+  .skeleton-trigger{height:42px;width:100%;border-radius:10px}
+  .skeleton-card{min-height:88px;padding:12px 14px}
+  .skeleton-row{display:flex;align-items:center;gap:10px}
+  .skeleton-badge{width:72px;height:22px;border-radius:999px}
+  .skeleton-latency{width:52px;height:18px}
+  .skeleton-name{width:min(38%,240px);height:18px}
+  .skeleton-copy{width:36px;height:36px;margin-inline-start:auto;border-radius:9px}
+  .skeleton-meta{display:flex;gap:10px;margin-top:10px}
+  .skeleton-meta span{width:26%;height:12px}
+  .skeleton-meta span:nth-child(2){width:18%}
+  .skeleton-meta span:nth-child(3){width:14%}
+  @media(prefers-reduced-motion:reduce){.skeleton::after{animation:none;transform:none;background:#ffffff0d}}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+  #refreshMeta{color:var(--mut);font-size:12px;margin-top:8px}
+  .toolbar{display:grid;grid-template-columns:minmax(200px,1.6fr) repeat(5,minmax(120px,1fr));align-items:stretch}
+  input[type=search]{min-width:0;width:100%}
+  .dropdown{position:relative;min-width:0}
+  .dropdown-trigger{width:100%;height:100%;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;cursor:pointer;text-align:start}
+  .dropdown-trigger>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dropdown-trigger:hover,.dropdown.open .dropdown-trigger{border-color:var(--blu)}
+  .dropdown-trigger svg{width:16px;height:16px;flex:none;color:var(--mut);transition:transform .15s}
+  .dropdown.open .dropdown-trigger svg{transform:rotate(180deg)}
+  .dropdown-menu{position:absolute;z-index:10;top:calc(100% + 6px);inset-inline-start:0;width:max(100%,220px);max-width:min(340px,calc(100vw - 32px));overflow:visible;background:#111a2e;border:1px solid #33466e;border-radius:12px;padding:6px;box-shadow:0 16px 36px #0008}
+  .dropdown-menu[hidden]{display:none}
+  .dropdown-options{max-height:300px;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+  .dropdown-option{display:flex;width:100%;align-items:center;gap:9px;padding:9px 10px;background:transparent;color:var(--txt);border:0;border-radius:8px;text-align:start;font:inherit;cursor:pointer}
+  .dropdown-option:hover,.dropdown-option[aria-selected=true]{background:var(--panel2)}
+  .dropdown-option[aria-selected=true]{color:var(--grn);font-weight:700}
+  .dropdown-option:disabled{opacity:.45;cursor:not-allowed}
+  .dropdown-option:disabled:hover{background:transparent}
+  .dropdown-option-label{display:flex;flex-direction:column;gap:2px}
+  .dropdown-option-hint{color:var(--mut);font-size:11px;font-weight:400}
+  .actions{align-items:center;justify-content:space-between;gap:12px}
+  .actions-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .actions-group.end{margin-inline-start:auto;justify-content:flex-end}
+  .icon-action{width:42px;height:42px;display:inline-grid;place-items:center;flex:none;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:11px;cursor:pointer}
+  .icon-action svg{width:18px;height:18px}
+  .download-action svg{width:21px;height:21px}
+  .icon-action:hover{border-color:var(--acc);color:var(--grn)}
+  .icon-action:disabled{opacity:.45;cursor:default}
+  .sub-action{display:inline-flex;align-items:center;gap:9px;max-width:100%;text-decoration:none}
+  .sub-action code{max-width:min(45vw,420px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut);font-size:11px;direction:ltr}
+  .sub-action[aria-disabled=true]{opacity:.45;pointer-events:none}
+  .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .card{transition:border-color .15s,transform .15s}
+  .card:hover{border-color:#33466e;transform:translateY(-1px)}
+  .meta{row-gap:6px}
+  .iconbtn{width:36px;height:36px;display:inline-grid;place-items:center;flex:none;padding:0}
+  .iconbtn svg{width:17px;height:17px}
+  @media(max-width:760px){
+    .wrap{padding:16px 14px}
+    .toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .toolbar input[type=search]{grid-column:1/-1}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .stat{min-width:0;padding:9px 10px}
+    .stat b{font-size:18px}
+    .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+    .actions-group{flex-wrap:nowrap}
+    .actions-group.end{margin-inline-start:0}
+    .sub-action{justify-content:center;min-width:0;padding-inline:10px}
+    .sub-action code{display:none}
+    #hiddifyBtn{grid-column:auto;text-align:center}
+    .tabs{flex-wrap:nowrap;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+    .tab{white-space:nowrap}
+    .dropdown-menu{position:fixed;inset-inline:14px;top:50%;transform:translateY(-50%);width:auto;max-width:none;max-height:72vh;padding:8px;box-shadow:0 18px 48px #000b}
+    .dropdown-options{max-height:calc(72vh - 56px)}
+    .card{padding:12px}
+    .row{gap:8px}
+    .nm{flex:1 1 45%;min-width:0}
+    .meta{display:grid;grid-template-columns:1fr;gap:7px}
+  }
+  @media(max-width:420px){
+    h1{font-size:20px}
+    .sub{font-size:12px}
+    .actions{grid-template-columns:minmax(0,1fr)}
+    .sub-action{font-size:12px;padding:9px 7px}
+    #hiddifyBtn{grid-column:auto}
+    .tabs{margin-inline:-4px}
+    .tab{padding:7px 12px}
+    .row .badge{order:0}
+    .row .lat{order:1}
+    .row .nm{order:2;flex-basis:calc(100% - 12px)}
+    .row .grow{display:none}
+    .row .dots{order:3}
+    .row .iconbtn{order:4;margin-inline-start:auto}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div>
+      <h1 data-i18n="title">VPN Config Hub</h1>
+      <div class="sub" data-i18n="subtitle">کانفیگ‌های جمع‌آوری‌شده از تلگرام، تست‌شده با Xray واقعی در دیتاسنتر — مرده‌ها و فیک‌ها حذف شده‌اند</div>
+    </div>
+    <div class="top-actions">
+      <span id="refreshMeta"></span>
+      <button class="icon-action" id="refreshData" type="button" title="Refresh data" aria-label="Refresh data">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="banner" id="demoBanner" data-i18n="demo">حالت نمایشی: data.json پیدا نشد و داده نمونه نشان داده می‌شود. این لینک‌ها واقعی نیستند.</div>
+
+  <div class="tabs" id="statusTabs"></div>
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="جستجو در نام، هاست، کشور، منبع…">
+    <div class="dropdown" id="operatorDropdown"></div>
+    <div class="dropdown" id="protocolDropdown"></div>
+    <div class="dropdown" id="countryDropdown"></div>
+    <div class="dropdown" id="sourceDropdown"></div>
+    <div class="dropdown" id="sortDropdown"></div>
+  </div>
+  <div class="actions">
+    <div class="actions-group">
+    <button class="icon-action" id="copyFiltered" type="button" title="Copy all filtered configs" aria-label="Copy all filtered configs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+    </button>
+    <button class="icon-action download-action" id="downloadFiltered" type="button" title="Download filtered configs as TXT" aria-label="Download filtered configs as TXT">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3.75h8l4 4v11.5a1.75 1.75 0 0 1-1.75 1.75h-8.5A1.75 1.75 0 0 1 6 19.25z"/><path d="M14 3.75v4h4M9 11h6M9 14h3"/><path d="M17.5 15.5v5m-2-2 2 2 2-2" stroke-width="2"/></svg>
+    </button>
+    </div>
+    <div class="actions-group end">
+      <a class="btn sub-action" id="copySub" href="#" role="button">
+        <span data-i18n="copySub">کپی لینک ساب</span>
+      </a>
+      <a class="btn" id="hiddifyBtn" style="text-decoration:none" data-i18n="addHiddify">افزودن به Hiddify</a>
+    </div>
+  </div>
+  <p class="note" id="measurementNote" data-i18n="cloudNote">تأخیر نمایش‌داده‌شده روی تست ابری (دیتاسنتر خارج از ایران) است: فقط مرده/فیک بودن را مشخص می‌کند و اتصال روی اپراتور شما را تضمین نمی‌کند. برای عدد واقعی اینترنت خودتان، سابسکریپشن را در v2rayN/v2rayNG ایمپورت کنید، «تست تأخیر واقعی» (در v2rayN کلید Ctrl+R) بزنید و بر اساس Delay مرتب کنید.</p>
+</div></header>
+
+<main class="wrap">
+  <div id="list"></div>
+  <div class="empty" id="empty" style="display:none" data-i18n="empty">کانفیگی با این فیلترها پیدا نشد.</div>
+  <div style="text-align:center;margin:18px 0"><button class="btn" id="moreBtn" style="display:none" data-i18n="more">نمایش بیشتر</button></div>
+
+  <details class="help">
+    <summary data-i18n="helpTitle">چطور در کلاینت خودم استفاده کنم؟</summary>
+    <ul>
+      <li><b>v2rayN (ویندوز):</b> <span data-i18n="h1">گروه سابسکریپشن ← تنظیمات گروه سابسکریپشن ← افزودن ← لینک ساب را پیست کن. بعد «آپدیت سابسکریپشن» و برای تست با اینترنت خودت Ctrl+R.</span></li>
+      <li><b>v2rayNG (اندروید):</b> <span data-i18n="h2">منو ← Subscriptions ← ‎+‎ ← لینک ساب را بگذار و Enable automatic update را روشن کن. بعد Test real delays.</span></li>
+      <li><b>Hiddify:</b> <span data-i18n="h3">دکمهٔ «افزودن به Hiddify» بالا، یا ‎Home → + → Add manually‎ و لینک ساب.</span></li>
+      <li><span data-i18n="h4">سابسکریپشن خودش هر چند ساعت از سرور آپدیت می‌شود؛ کافی است در کلاینت یک‌بار لینک را اضافه کنی و آپدیت خودکار را روشن نگه داری.</span></li>
+    </ul>
+  </details>
+  <p class="note" id="footNote"></p>
+</main>
+<footer>
+  <a href="admin.html" target="_blank" rel="noopener">مدیریت فرستنده‌ها</a>
+       · <a href="preview-overlay.html" target="_blank" rel="noopener">پیش‌نمایش ۱۸ ایده (منوی شناور)</a>
+</footer>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const PAGE = 100;
+const $ = (s) => document.querySelector(s);
+
+const I18N = {
+  fa: { all:"همه", healthy:"سالم‌ها", stable:"پایدار", unstable:"ناپایدار", dead:"مرده", untested:"تست‌نشده",
+    operator:"اپراتور", operatorGlobal:"Global", operatorGlobalHint:"بر اساس تست از خارج ایران", operatorAdsl:"تست داخلی به‌زودی",
+    operatorIrancell:"ایرانسل · تست داخلی به‌زودی", operatorHamrahAval:"همراه اول · تست داخلی به‌زودی",
+    operatorMeasuredHint:"وضعیت و تأخیر بر اساس تست‌های همین اپراتور است",
+    protoAll:"همه پروتکل‌ها", countryAll:"همه کشورها", sourceAll:"همه منابع", copied:"کپی شد ✓", copiedN:(n)=>`${n} کانفیگ کپی شد ✓`,
+    subCopied:"لینک سابسکریپشن کپی شد ✓", copySub:"کپی لینک ساب", source:"منبع", tested:"آخرین تست ابری", never:"هنوز تست نشده",
+    agoMin:(n)=>`${n} دقیقه پیش`, agoHr:(n)=>`${n} ساعت پیش`, agoDay:(n)=>`${n} روز پیش`, agoNow:"همین الان",
+    agoSeconds:(n)=>`${n} ثانیه پیش`, updated:(d)=>`آخرین بروزرسانی فید: ${d}`,
+    refresh:"دریافت آخرین داده", refreshing:"در حال دریافت…", refreshDone:"داده‌ها بروزرسانی شدند",
+    refreshFailed:"دریافت داده‌ها ناموفق بود", refreshWait:"چند ثانیه صبر کنید و دوباره تلاش کنید",
+    noSubscription:"برای این دسته کانفیگی نیست", copyFiltered:"کپی کانفیگ‌های فیلترشده", downloadFiltered:"دانلود کانفیگ‌های فیلترشده با فرمت TXT",
+    searchCountries:"جستجوی کشور…", sortBest:"بهترین (امتیاز)", sortLatency:"کمترین تأخیر ابری",
+    sortNewest:"جدیدترین", sortLastTested:"تازه تست‌شده",
+    total:"کل کانفیگ‌ها", healthyStat:"سالم", deadStat:"مرده", untestedStat:"تست‌نشده",
+    cloud:"تست ابری", copyOne:"کپی", view:"مشاهده",
+ },
+  en: { all:"All", healthy:"Healthy", stable:"Stable", unstable:"Unstable", dead:"Dead", untested:"Untested",
+    operator:"Operator", operatorGlobal:"Global", operatorGlobalHint:"Tests from outside Iran", operatorAdsl:"Internal tests coming soon",
+    operatorIrancell:"Irancell · internal tests coming soon", operatorHamrahAval:"HamrahAval · internal tests coming soon",
+    operatorMeasuredHint:"Status and latency use this operator’s own tests",
+    protoAll:"All protocols", countryAll:"All countries", copied:"Copied ✓", copiedN:(n)=>`${n} configs copied ✓`,
+    subCopied:"Subscription URL copied ✓", copySub:"Copy subscription link", source:"Source", tested:"Last cloud test", never:"Not tested yet",
+    agoMin:(n)=>`${n}m ago`, agoHr:(n)=>`${n}h ago`, agoDay:(n)=>`${n}d ago`, agoNow:"just now",
+    agoSeconds:(n)=>`${n}s ago`, updated:(d)=>`Feed refreshed ${d}`,
+    refresh:"Fetch latest data", refreshing:"Refreshing…", refreshDone:"Data refreshed",
+    refreshFailed:"Could not refresh data", refreshWait:"Wait a few seconds before trying again",
+    noSubscription:"No configs in this category", copyFiltered:"Copy filtered configs", downloadFiltered:"Download filtered configs as TXT",
+    searchCountries:"Search countries…", sortBest:"Best score", sortLatency:"Lowest cloud latency",
+    sortNewest:"Newest", sortLastTested:"Recently tested",
+    total:"Total configs", healthyStat:"Healthy", deadStat:"Dead", untestedStat:"Untested",
+    cloud:"cloud test", copyOne:"Copy", view:"View",
+ }
+};
+
+const lang = "fa";
+const t = (k) => I18N[lang][k];
+const T = (k, ...a) => (typeof I18N[lang][k] === "function" ? I18N[lang][k](...a) : I18N[lang][k]);
+
+// ── Demo fallback (shown only when data.json is unreachable, e.g. opening the
+//    file locally) ──────────────────────────────────────────────────────────
+const DEMO = {
+  generatedAt: Date.now(), counts: { total: 4, healthy: 2, stable: 1, unstable: 1, dead: 1, untested: 1 },
+  lastTestedAt: Date.now() - 3600e3,
+  configs: [
+    { hash:"demo1", link:"vless://11111111-2222-3333-4444-555555555555@de.example.org:443?security=tls&type=ws&path=%2F#Demo%20Frankfurt", protocol:"vless", name:"Demo Frankfurt", host:"de.example.org", port:443, network:"ws", security:"tls", sourceChannel:"@demo_channel", sourceUrl:"https://t.me/demo_channel/1", status:"stable", latencyMs:142, score:880, history:"11111", country:"DE", firstSeenAt:Date.now()-86400e3, lastSeenAt:Date.now()-3600e3, lastTestedAt:Date.now()-3600e3 },
+    { hash:"demo2", link:"trojan://demopass@nl.example.org:443?security=tls#Demo%20Amsterdam", protocol:"trojan", name:"Demo Amsterdam", host:"nl.example.org", port:443, network:"tcp", security:"tls", sourceChannel:"@demo_channel", sourceUrl:"https://t.me/demo_channel/2", status:"unstable", latencyMs:210, score:610, history:"1011", country:"NL", firstSeenAt:Date.now()-43200e3, lastSeenAt:Date.now()-7200e3, lastTestedAt:Date.now()-7200e3 },
+  ],
+  others: [
+    { hash:"demo3", link:"ss://ZGVtby1kZW1v@fi.example.org:8388#Demo%20Helsinki", protocol:"ss", name:"Demo Helsinki", host:"fi.example.org", port:8388, network:"tcp", security:"none", sourceChannel:"@demo_channel", sourceUrl:"https://t.me/demo_channel/3", status:"dead", latencyMs:null, score:0, history:"10000", country:"FI", firstSeenAt:Date.now()-172800e3, lastSeenAt:Date.now()-86400e3, lastTestedAt:Date.now()-86400e3 },
+  ],
+};
+
+let DATA = null;          // {configs:[healthy], others:[...]}
+let ALL = [];             // merged
+let isDemo = false;
+const state = { status: "healthy", operator: "global", protocol: "all", country: "all", source: "all", q: "", sort: "best", limit: PAGE };
+
+function ago(ts) {
+  if (!ts) return t("never");
+  const s = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (s < 60) return t("agoNow");
+  if (s < 3600) return T("agoMin", Math.floor(s / 60));
+  if (s < 86400) return T("agoHr", Math.floor(s / 3600));
+  return T("agoDay", Math.floor(s / 86400));
+}
+function elapsed(ts) {
+  if (!ts) return t("never");
+  const seconds = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (seconds < 2) return t("agoNow");
+  if (seconds < 60) return T("agoSeconds", seconds);
+  if (seconds < 3600) return T("agoMin", Math.floor(seconds / 60));
+  if (seconds < 86400) return T("agoHr", Math.floor(seconds / 3600));
+  return T("agoDay", Math.floor(seconds / 86400));
+}
+
+function subBase() {
+  if (location.protocol.startsWith("http")) {
+    return location.origin + location.pathname.replace(/[^/]*$/, "");
+  }
+  return "https://raw.githubusercontent.com/YOURNAME/YOURREPO/feeds/";
+}
+function categorySubscriptionUrl() {
+  if (!filtered().length) return null;
+  if (state.operator === "global" && !state.q && state.sort === "best" && state.status !== "all" && state.source === "all") {
+    const key = [
+      state.status,
+      ...(state.protocol === "all" ? [] : [`protocol-${state.protocol}`]),
+      ...(state.country === "all" ? [] : [`country-${state.country.toLowerCase()}`]),
+    ].join("-").replace(/[^a-z0-9-]/g, "");
+    return `${subBase()}sub/category/${key}.base64.txt`;
+  }
+  const url = new URL("api/subscription", subBase());
+  url.searchParams.set("status", state.status);
+  url.searchParams.set("operator", state.operator);
+  url.searchParams.set("protocol", state.protocol);
+  url.searchParams.set("country", state.country);
+  url.searchParams.set("sort", state.sort);
+  if (state.q) url.searchParams.set("q", state.q);
+  if (state.source !== "all") url.searchParams.set("source", state.source);
+  return url.toString();
+}
+
+function countryLabel(country) {
+  const code = String(country ?? "").toUpperCase();
+  return /^[A-Z]{2}$/.test(code) ? code : "??";
+}
+
+// A source is shown by its short name, never by a long link.
+function sourceLabel(channel) {
+  const raw = String(channel ?? "").trim();
+  if (!raw) return "";
+  if (/^https?:\/\//i.test(raw)) {
+    const parts = raw.replace(/\/+$/, "").split("/");
+    return parts[parts.length - 1] || parts[2] || raw;
+  }
+  return raw.replace(/^t\.me\//i, "@").slice(0, 40);
+}
+
+function renderDropdown(id, { value, options, onChange, triggerLabel = "" }) {
+  const root = $(`#${id}`);
+  const selected = options.find((option) => option.value === value) ?? options[0];
+  const menu = [
+    `<div class="dropdown-options" role="listbox">${options.map((option) => `
+      <button class="dropdown-option" type="button" role="option" data-value="${esc(option.value)}" aria-selected="${option.value === selected.value}" ${option.disabled ? "disabled aria-disabled=\"true\"" : ""}>
+        <span class="${option.hint ? "dropdown-option-label" : ""}">${option.label}${option.hint ? `<small class="dropdown-option-hint">${option.hint}</small>` : ""}</span>
+      </button>`).join("")}</div>`,
+  ].join("");
+  root.innerHTML = `
+    <button class="dropdown-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <span>${triggerLabel ? `${esc(triggerLabel)}: ` : ""}${selected.label}</span>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+    </button>
+    <div class="dropdown-menu" hidden>${menu}</div>`;
+  const trigger = root.querySelector(".dropdown-trigger");
+  const panel = root.querySelector(".dropdown-menu");
+  trigger.onclick = () => {
+    const open = panel.hidden;
+    document.querySelectorAll(".dropdown-menu").forEach((item) => { item.hidden = true; });
+    document.querySelectorAll(".dropdown").forEach((item) => {
+      item.classList.remove("open");
+      item.querySelector(".dropdown-trigger")?.setAttribute("aria-expanded", "false");
+    });
+    panel.hidden = !open;
+    root.classList.toggle("open", open);
+    trigger.setAttribute("aria-expanded", String(open));
+  };
+  root.querySelectorAll(".dropdown-option").forEach((button) => {
+    button.onclick = () => {
+      panel.hidden = true;
+      root.classList.remove("open");
+      trigger.setAttribute("aria-expanded", "false");
+      onChange(button.dataset.value);
+    };
+  });
+}
+
+async function copyText(text, msg) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    ta.remove();
+  }
+  if (ok) toast(msg || T("copied"));
+  return ok;
+}
+let toastTimer;
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg; el.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (el.style.display = "none"), 2200);
+}
+
+const isHealthy = (c) => (c.status === "stable" || c.status === "unstable") && c.history.endsWith("1");
+
+function testFor(c) {
+  if (state.operator === "global") {
+    return { status: c.status, latencyMs: c.latencyMs, score: c.score, history: c.history, lastTestedAt: c.lastTestedAt };
+  }
+  return c.operatorTests?.[state.operator] ?? { status: "untested", latencyMs: null, score: 0, history: "", lastTestedAt: null };
+}
+
+function statusFor(c) {
+  if (state.operator === "global") return c.status;
+  const test = testFor(c);
+  if (!test.history) return "untested";
+  const history = test.history;
+  const passes = [...history].filter((result) => result === "1").length;
+  const rate = passes / history.length;
+  if (!history.endsWith("1")) {
+    if (passes === 0 || history.endsWith("00") || rate < 0.5) return "dead";
+    return "unstable";
+  }
+  return history.length >= 3 && rate >= 0.8 ? "stable" : "unstable";
+}
+
+function healthyFor(c) {
+  const status = statusFor(c);
+  return (status === "stable" || status === "unstable") && testFor(c).history.endsWith("1");
+}
+
+function scoreFor(c) {
+  const test = testFor(c);
+  if (state.operator === "global") return test.score ?? 0;
+  if (!test.history) return 0;
+  const passes = [...test.history].filter((result) => result === "1").length;
+  const rate = passes / test.history.length;
+  if (!test.history.endsWith("1")) return Math.round(rate * 100);
+  return Math.round(rate * 700 + Math.max(0, 300 - (test.latencyMs ?? 3000) / 10));
+}
+
+function configLink(c) {
+  if (state.operator === "global") return c.link;
+  const test = testFor(c);
+  const status = statusFor(c);
+  const mark = status === "stable" ? "★" : status === "unstable" ? "☆" : "·";
+  const latency = test.latencyMs ? `${test.latencyMs}ms` : "--";
+  const label = `${mark} ${latency} ${String(c.protocol || "").toUpperCase()} ${c.country ? `${c.country} ` : ""}${c.name || c.host}`.slice(0, 70);
+  if (c.link.startsWith("vmess://")) {
+    const body = c.link.slice("vmess://".length).split("#")[0];
+    const json = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(body), (char) => char.charCodeAt(0))));
+    json.ps = label;
+    const bytes = new TextEncoder().encode(JSON.stringify(json));
+    let binary = "";
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    return `vmess://${btoa(binary)}`;
+  }
+  return `${c.link.split("#")[0]}#${encodeURIComponent(label)}`;
+}
+
+function filtered() {
+  let rows = ALL.slice();
+  if (state.status === "healthy") rows = rows.filter(healthyFor);
+  else if (state.status !== "all") rows = rows.filter((c) => statusFor(c) === state.status);
+  if (state.protocol !== "all") rows = rows.filter((c) => c.protocol === state.protocol);
+  if (state.country !== "all") rows = rows.filter((c) => c.country === state.country);
+  if (state.source !== "all") rows = rows.filter((c) => String(c.sourceChannel ?? "") === state.source);
+  if (state.q) {
+    const q = state.q.toLowerCase();
+    rows = rows.filter((c) => [c.name, c.host, c.country, c.protocol, c.sourceChannel].join(" ").toLowerCase().includes(q));
+  }
+  const by = {
+    best: (a, b) => scoreFor(b) - scoreFor(a) || (testFor(a).latencyMs ?? 1e9) - (testFor(b).latencyMs ?? 1e9),
+    latency: (a, b) => (testFor(a).latencyMs ?? 1e9) - (testFor(b).latencyMs ?? 1e9) || scoreFor(b) - scoreFor(a),
+    newest: (a, b) => b.firstSeenAt - a.firstSeenAt,
+    lastTested: (a, b) => (testFor(b).lastTestedAt ?? 0) - (testFor(a).lastTestedAt ?? 0),
+  }[state.sort];
+  return rows.sort(by);
+}
+
+function latClass(ms) { return ms == null ? "none" : ms < 600 ? "good" : ms < 1500 ? "mid" : "bad"; }
+function dots(history) {
+  return `<span class="dots dirlt" dir="ltr">${[...(history || "")].map((c) => c === "1" ? '<span class="p">●</span>' : '<span class="f">●</span>').join("")}</span>`;
+}
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+function renderStats() {
+  if (!DATA) {
+    $("#stats").innerHTML = Array.from({ length: 6 }, () => `
+      <div class="stat" aria-hidden="true"><b class="skeleton skeleton-number"></b><span class="skeleton skeleton-label"></span></div>
+    `).join("");
+    $("#refreshMeta").innerHTML = '<span class="skeleton" style="width:190px;height:12px" aria-hidden="true"></span>';
+    return;
+  }
+  const c = DATA.counts || {};
+  const items = [
+    [state.operator === "global" ? (c.total ?? ALL.length) : ALL.length, t("total")],
+    [state.operator === "global" ? (c.healthy ?? ALL.filter(isHealthy).length) : ALL.filter(healthyFor).length, t("healthyStat")],
+    [state.operator === "global" ? (c.stable ?? 0) : ALL.filter((item) => statusFor(item) === "stable").length, t("stable")],
+    [state.operator === "global" ? (c.unstable ?? 0) : ALL.filter((item) => statusFor(item) === "unstable").length, t("unstable")],
+    [state.operator === "global" ? (c.dead ?? 0) : ALL.filter((item) => statusFor(item) === "dead").length, t("deadStat")],
+    [state.operator === "global" ? (c.untested ?? 0) : ALL.filter((item) => statusFor(item) === "untested").length, t("untestedStat")],
+  ];
+  $("#stats").innerHTML = items.map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+  renderRefreshMeta();
+}
+
+function renderRefreshMeta() {
+  if (!DATA) return;
+  $("#refreshMeta").textContent = T("updated", elapsed(DATA.generatedAt));
+}
+
+function renderTabs() {
+  if (!DATA) {
+    $("#statusTabs").innerHTML = Array.from({ length: 6 }, () => '<span class="tab skeleton-tab skeleton" aria-hidden="true"></span>').join("");
+    return;
+  }
+  const tabs = [["healthy", t("healthy")], ["all", t("all")], ["stable", t("stable")], ["unstable", t("unstable")], ["dead", t("dead")], ["untested", t("untested")]];
+  $("#statusTabs").innerHTML = tabs.map(([v, l]) => `<button class="tab ${state.status === v ? "on" : ""}" data-v="${v}">${l}</button>`).join("");
+  document.querySelectorAll("#statusTabs .tab").forEach((b) => b.onclick = () => { state.status = b.dataset.v; state.limit = PAGE; render(); });
+}
+
+function renderSelects() {
+  if (!DATA) {
+    for (const id of ["operatorDropdown", "protocolDropdown", "countryDropdown", "sourceDropdown", "sortDropdown"]) {
+      $(`#${id}`).innerHTML = '<span class="skeleton skeleton-trigger" aria-hidden="true"></span>';
+    }
+    return;
+  }
+  const hasOperatorTests = (operator) => ALL.some((config) => config.operatorTests?.[operator]?.history || config.operatorTests?.[operator]?.lastTestedAt);
+  renderDropdown("operatorDropdown", {
+    value: state.operator,
+    triggerLabel: t("operator"),
+    options: [
+      { value: "global", label: esc(t("operatorGlobal")), hint: esc(t("operatorGlobalHint")) },
+      { value: "adsl", label: "ADSL", hint: esc(hasOperatorTests("adsl") ? t("operatorMeasuredHint") : t("operatorAdsl")), disabled: !hasOperatorTests("adsl") },
+      { value: "irancell", label: "Irancell", hint: esc(hasOperatorTests("irancell") ? t("operatorMeasuredHint") : t("operatorIrancell")), disabled: !hasOperatorTests("irancell") },
+      { value: "hamrah-aval", label: "HamrahAval", hint: esc(hasOperatorTests("hamrah-aval") ? t("operatorMeasuredHint") : t("operatorHamrahAval")), disabled: !hasOperatorTests("hamrah-aval") },
+    ],
+    onChange: (value) => { state.operator = value; state.limit = PAGE; render(); },
+  });
+  const protos = [...new Set(ALL.map((c) => c.protocol))].sort();
+  renderDropdown("protocolDropdown", {
+    value: state.protocol,
+    options: [{ value: "all", label: t("protoAll") }, ...protos.map((p) => ({ value: p, label: esc(p.toUpperCase()) }))],
+    onChange: (value) => { state.protocol = value; state.limit = PAGE; render(); },
+  });
+  const countries = [...new Set(ALL.map((c) => c.country).filter(Boolean))].sort();
+  renderDropdown("countryDropdown", {
+    value: state.country,
+    options: [
+      { value: "all", label: t("countryAll") },
+      ...countries.map((country) => ({
+        value: country,
+        label: `<span class="ltr">${esc(countryLabel(country))}</span>`,
+        hint: `${ALL.filter((c) => c.country === country).length}`,
+      })),
+    ],
+    onChange: (value) => { state.country = value; state.limit = PAGE; render(); },
+  });
+  const sources = [...new Set(ALL.map((c) => String(c.sourceChannel ?? "").trim()).filter(Boolean))]
+    .map((channel) => ({ channel, label: sourceLabel(channel) }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+  renderDropdown("sourceDropdown", {
+    value: state.source,
+    options: [
+      { value: "all", label: t("sourceAll") },
+      ...sources.map(({ channel, label }) => ({
+        value: channel,
+        label: esc(label),
+        hint: `${ALL.filter((c) => String(c.sourceChannel ?? "") === channel).length}`,
+      })),
+    ],
+    onChange: (value) => { state.source = value; state.limit = PAGE; render(); },
+  });
+  renderDropdown("sortDropdown", {
+    value: state.sort,
+    options: [
+      { value: "best", label: t("sortBest") },
+      { value: "latency", label: t("sortLatency") },
+      { value: "newest", label: t("sortNewest") },
+      { value: "lastTested", label: t("sortLastTested") },
+    ],
+    onChange: (value) => { state.sort = value; render(); },
+  });
+}
+
+function render() {
+  renderStats(); renderTabs(); renderSelects();
+  if (!DATA) {
+    $("#list").innerHTML = Array.from({ length: 5 }, () => `
+      <article class="card skeleton-card" aria-hidden="true">
+        <div class="skeleton-row">
+          <span class="skeleton skeleton-badge"></span><span class="skeleton skeleton-latency"></span>
+          <span class="skeleton skeleton-name"></span><span class="skeleton skeleton-copy"></span>
+        </div>
+        <div class="skeleton-meta"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></div>
+      </article>
+    `).join("");
+    $("#empty").style.display = "none";
+    $("#moreBtn").style.display = "none";
+    $("#copyFiltered").disabled = true;
+    $("#downloadFiltered").disabled = true;
+    $("#copySub").setAttribute("aria-disabled", "true");
+    $("#hiddifyBtn").href = "#";
+    $("#hiddifyBtn").setAttribute("aria-disabled", "true");
+    return;
+  }
+  const rows = filtered();
+  const shown = rows.slice(0, state.limit);
+  $("#empty").style.display = rows.length ? "none" : "block";
+  $("#moreBtn").style.display = rows.length > state.limit ? "inline-block" : "none";
+  $("#list").innerHTML = shown.map((c) => {
+    const test = testFor(c);
+    const status = statusFor(c);
+    return `
+      <article class="card">
+      <div class="row">
+        <span class="badge b-${status}">${esc(status === "stable" ? t("stable") : status === "unstable" ? t("unstable") : status === "dead" ? t("dead") : t("untested"))}</span>
+        <span class="lat ${latClass(test.latencyMs)}">${test.latencyMs ? test.latencyMs + "ms" : "--"}</span>
+        <span class="nm">${esc(c.name || c.host)}</span>
+        <span class="grow"></span>
+        ${dots(test.history)}
+        <button class="iconbtn" type="button" data-copy="${c.hash}" title="${esc(t("copyOne"))}" aria-label="${esc(t("copyOne"))}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+      <div class="meta">
+        <span class="ltr">${esc(c.protocol.toUpperCase())} · ${esc(c.host)}:${esc(c.port)}${c.country ? " · " + esc(c.country) : ""} · ${esc(c.network)}${c.security && c.security !== "none" ? "/" + esc(c.security) : ""}</span>
+        ${c.sourceChannel ? `<span>${t("source")}: ${c.sourceUrl ? `<a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(sourceLabel(c.sourceChannel))}</a>` : esc(sourceLabel(c.sourceChannel))}</span>` : ""}
+        <span>${t("tested")} (${state.operator === "global" ? t("cloud") : esc(state.operator)}): ${esc(ago(test.lastTestedAt))}</span>
+        <span>★ ${scoreFor(c)}</span>
+      </div>
+      </article>`;
+  }).join("");
+  const byHash = new Map(ALL.map((c) => [c.hash, c]));
+  document.querySelectorAll("[data-copy]").forEach((b) => b.onclick = () => { const c = byHash.get(b.dataset.copy); if (c) copyText(configLink(c)); });
+  const subUrl = isDemo ? null : categorySubscriptionUrl();
+  const subAction = $("#copySub");
+  subAction.href = subUrl || "#";
+  subAction.setAttribute("aria-disabled", String(!subUrl));
+  subAction.title = subUrl ? t("copySub") : t("noSubscription");
+  const hiddifyAction = $("#hiddifyBtn");
+  hiddifyAction.href = subUrl ? "hiddify://import/" + encodeURIComponent(subUrl) + "#VPN%20Config%20Hub" : "#";
+  hiddifyAction.setAttribute("aria-disabled", String(!subUrl));
+  const copyButton = $("#copyFiltered");
+  copyButton.title = t("copyFiltered");
+  copyButton.setAttribute("aria-label", t("copyFiltered"));
+  copyButton.disabled = rows.length === 0;
+  const downloadButton = $("#downloadFiltered");
+  downloadButton.title = t("downloadFiltered");
+  downloadButton.setAttribute("aria-label", t("downloadFiltered"));
+  downloadButton.disabled = rows.length === 0;
+  const refreshButton = $("#refreshData");
+  refreshButton.title = t("refresh");
+  refreshButton.setAttribute("aria-label", t("refresh"));
+  $("#footNote").textContent = "";
+  $("#measurementNote").textContent = state.operator === "global" ? t("cloudNote") : t("operatorMeasuredHint");
+}
+
+function applyLang() {
+  document.documentElement.lang = "fa";
+  document.documentElement.dir = "rtl";
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const raw = el.getAttribute("data-i18n");
+    if (I18N.fa[raw]) el.textContent = I18N.fa[raw];
+  });
+  $("#demoBanner").style.display = isDemo ? "block" : "none";
+  render();
+}
+
+async function load() {
+  try {
+    const res = await fetch("data.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    DATA = await res.json();
+    isDemo = false;
+  } catch {
+    DATA = DEMO;
+    isDemo = false;
+  }
+  ALL = [...(DATA.configs || []), ...(DATA.others || [])];
+  applyLang();
+}
+
+let qTimer;
+$("#q").addEventListener("input", (e) => {
+  state.q = e.target.value.trim();
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { state.limit = PAGE; render(); }, 180);
+});
+$("#moreBtn").onclick = () => { state.limit += PAGE; render(); };
+$("#copyFiltered").onclick = () => {
+  const rows = filtered();
+  if (rows.length) copyText(rows.map(configLink).join("\n"), T("copiedN", rows.length));
+};
+$("#downloadFiltered").onclick = () => {
+  const rows = filtered();
+  if (!rows.length) return;
+  const blob = new Blob([rows.map(configLink).join("\n") + "\n"], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `vpn-configs-${state.status}.txt`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+$("#copySub").onclick = (event) => {
+  event.preventDefault();
+  const url = categorySubscriptionUrl();
+  if (url) copyText(url, t("subCopied"));
+  else toast(t("noSubscription"));
+};
+
+let lastRefreshRequest = 0;
+$("#refreshData").onclick = async () => {
+  const button = $("#refreshData");
+  const now = Date.now();
+  if (now - lastRefreshRequest < 10_000) {
+    toast(t("refreshWait"));
+    return;
+  }
+  lastRefreshRequest = now;
+  button.disabled = true;
+  button.title = t("refreshing");
+  try {
+    const res = await fetch(`data.json?refresh=${now}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const next = await res.json();
+    if (!Array.isArray(next.configs) || !Array.isArray(next.others)) throw new Error("Invalid feed data");
+    DATA = next;
+    ALL = [...DATA.configs, ...DATA.others];
+    isDemo = false;
+    render();
+    toast(t("refreshDone"));
+  } catch {
+    toast(t("refreshFailed"));
+  } finally {
+    button.disabled = false;
+    button.title = t("refresh");
+  }
+};
+
+document.addEventListener("click", (event) => {
+  if (event.target.closest(".dropdown")) return;
+  document.querySelectorAll(".dropdown").forEach((root) => {
+    root.classList.remove("open");
+    root.querySelector(".dropdown-menu").hidden = true;
+    root.querySelector(".dropdown-trigger").setAttribute("aria-expanded", "false");
+  });
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  document.querySelectorAll(".dropdown").forEach((root) => {
+    root.classList.remove("open");
+    root.querySelector(".dropdown-menu").hidden = true;
+    root.querySelector(".dropdown-trigger").setAttribute("aria-expanded", "false");
+  });
+});
+
+applyLang();
+load();
+setInterval(renderRefreshMeta, 1000);
+
+</script>
+</body>
+</html>
